@@ -43,17 +43,33 @@ npm run android   # Android Studio emülatörü gerekir
 npm run ios       # yalnızca macOS'ta çalışır
 ```
 
+## Testler
+
+```bash
+npm test            # birim testleri (Vitest)
+npm run typecheck   # TypeScript tip kontrolü
+```
+
+Her push'ta GitHub Actions tip kontrolünü ve testleri otomatik çalıştırır.
+
 ## Proje yapısı
 
 ```
 src/
-  context/AuthContext.tsx      # Supabase oturum yönetimi
-  data/programs.ts             # Hazır antrenman programları (statik veri)
-  lib/supabase.ts              # Supabase istemcisi
-  navigation/                  # React Navigation yapılandırması
-  screens/                     # Uygulama ekranları
-  types/                       # Paylaşılan TypeScript tipleri
-supabase/schema.sql            # Veritabanı şeması ve RLS kuralları
+  context/
+    AuthContext.tsx          # Supabase oturum yönetimi
+    ProfileContext.tsx       # kullanıcı profili (kilo, seviye, haftalık gün sayısı)
+  data/exercises.ts          # egzersiz listesi, görseller ve 1RM oranları
+  lib/
+    programGenerator.ts      # haftalık antrenman programını oluşturur
+    weightSuggestion.ts      # başlangıç ağırlığı ve ilerleme önerisi
+    supabase.ts              # Supabase istemcisi
+    wikiImage.ts             # uzaktan yüklenen görseller
+  navigation/                # React Navigation yapılandırması
+  screens/                   # uygulama ekranları
+  types/                     # paylaşılan TypeScript tipleri
+assets/exercises/            # egzersiz görselleri (Wikimedia Commons)
+supabase/schema.sql          # veritabanı şeması ve RLS kuralları
 ```
 
 ## Sırada ne var?
