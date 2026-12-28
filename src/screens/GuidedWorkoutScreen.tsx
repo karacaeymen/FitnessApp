@@ -16,6 +16,7 @@ import { useProfile } from '../context/ProfileContext';
 import { useAuth } from '../context/AuthContext';
 import { generateWeeklyProgram } from '../lib/programGenerator';
 import { suggestedWeightFromHistory } from '../lib/weightSuggestion';
+import { parseReps } from '../lib/parseReps';
 import { supabase } from '../lib/supabase';
 import type { ExerciseLogRow } from '../types';
 
@@ -88,9 +89,16 @@ export default function GuidedWorkoutScreen({ route, navigation }: Props) {
 
   const handleComplete = async () => {
     if (!session) return;
+    const reps = parseReps(repsInput);
+    if (reps === null) {
+      Alert.alert(
+        'Eksik bilgi',
+        exercise.kind === 'timed' ? 'Lütfen kaç saniye tuttuğunu gir.' : 'Lütfen kaç tekrar yaptığını gir.'
+      );
+      return;
+    }
     setSaving(true);
     const weight = Number(weightInput.replace(',', '.')) || 0;
-    const reps = Number(repsInput) || exercise.targetRepsMax;
 
     const { error } = await supabase.from('exercise_logs').insert({
       user_id: session.user.id,
